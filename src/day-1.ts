@@ -12,7 +12,7 @@ const arr = Object.entries(count);
 arr.sort((a, b) => b[1] - a[1]);
 
 const result = arr
-  .slice(0, 3)
+  .slice(-3)
   .map((x) => parseInt(x[0]))
   .reduce((product, value) => product * value, 1);
 
