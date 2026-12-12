@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 
 const WAYPOINTS = "roygbv";
 
-function solve(input: string) {
+function getTotalDistance(input: string) {
   let total = 0;
 
   for (const c of input) {
@@ -20,9 +20,31 @@ function solve(input: string) {
     total += distance;
   }
 
+  return total;
+}
+
+const SORT = {
+  r: 0,
+  v: 1,
+  b: 2,
+  g: 3,
+  y: 4,
+  o: 5,
+};
+
+type SortKey = keyof typeof SORT;
+
+function sortByDistance(input: string) {
+  return input
+    .split("")
+    .sort((a, b) => SORT[a as SortKey] - SORT[b as SortKey])
+    .join("");
+}
+
+function solve(input: string) {
   return {
-    part1: total,
-    part2: 0,
+    part1: getTotalDistance(input),
+    part2: getTotalDistance(sortByDistance(input)),
   };
 }
 
